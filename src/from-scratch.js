@@ -1,31 +1,60 @@
-const coolGreeting = () => {
+const coolGreeting = (person) => {
+    if(person.isCool){
+      return `What is UP ${person.name.toUpperCase()}? How you been doin'?`
+    }  
+    return `Greetings ${person.name}, how have you been lately?`;
 };
 
-const haveBirthday = () => {
+const haveBirthday = (person) => {
+    person.age += 1
 };
 
-const becomeSecretAgent = () => {
+const becomeSecretAgent = (person,spyHandle) => {
+  const key = "spyHandle";
+  person[key] = spyHandle;
+  delete person.name;
 };
 
-const carMaker = () => {
+const carMaker = (name, maker, year, needsOilChange) => {
+  const car={
+    name: name,
+    maker: maker,
+    year: year,
+    needsOilChange: false,
+  };
+  return car;
 };
 
-const weAreNotFriends = () => {
+const weAreNotFriends = (person) => {
+  return person.friends.pop();
 };
 
-const listHobbies = () => {
+const listHobbies = (person) => {
+  for(let i=0; i<person.hobbies.length;i++){
+    console.log(`${person.name} likes ${person.hobbies[i]}.`);
+  }
 };
 
-const getNextOpponent = () => {
+const getNextOpponent = (team) => {
+  if(team.matches.length === 0){
+    return null;
+  }
+  return team.matches[0].teamName;
 };
 
-const listAllKeys = () => {
+const listAllKeys = (object) => {
+  return Object.keys(object);
 };
 
-const listAllValues = () => {
+const listAllValues = (object) => {
+  return Object.values(object);
 };
 
-const convertToMatrix = () => {
+const convertToMatrix = (arr) => {
+  if (arr.length === 0) return [];
+  const keys = Object.keys(arr[0]);
+  const values = arr.map(obj => Object.values(obj));
+  return [keys].concat(values);
 };
 
 module.exports = {
